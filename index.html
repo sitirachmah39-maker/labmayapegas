@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Maya Fisika: Hukum Hooke - Assets Folder Structure</title>
+  
+  <style>
+    /* --- SYSTEM DEFAULTS & CSS VARIABLES --- */
+    :root {
+      --color-bg-dark: #070b19;
+      --color-bg-panel: rgba(15, 23, 42, 0.6);
+      --color-bg-header: rgba(3, 7, 18, 0.85);
+      --color-border: rgba(51, 65, 85, 0.4);
+      --color-blue: #3b82f6;
+      --color-blue-hover: #2563eb;
+      --color-emerald: #10b981;
+      --color-emerald-hover: #059669;
+      --color-purple: #a855f7;
+      --color-rose: #f43f5e;
+      --color-rose-hover: #e11d48;
+      --color-text-primary: #f1f5f9;
+      --color-text-secondary: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-primary);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    /* --- 16:9 CONTAINER LAYOUT --- */
+    .app-container {
+      position: relative;
+      width: 100%;
+      max-width: 1152px; /* max-w-6xl */
+      aspect-ratio: 16 / 9;
+      background-color: #0f172a;
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      border-radius: 1rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* --- SPLASH SCREEN --- */
+    .splash-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background-color: #030712;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: all 0.7s ease-in-out;
+    }
+
+    .splash-glow {
+      position: absolute;
+      width: 20rem;
+      height: 20rem;
+      border-radius: 50%;
+      background-color: rgba(59, 130, 246, 0.1);
+      filter: blur(64px);
+    }
+
+    .splash-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 28rem;
+    }
+
+    .logo-container {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 1rem;
+      background-color: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      animation: bounce 2s infinite;
+    }
+
+    .app-title-main {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      background: linear-gradient(to right, #60a5fa, #c7d2fe, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .app-subtitle {
+      font-size: 0.7rem;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* --- PROGRESS BAR --- */
+    .loading-container {
+      width: 16rem;
+      margin-top: 2rem;
+      transition: all 0.3s;
+    }
+
+    .loading-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.625rem;
+      color: var(--color-text-secondary);
+      font-family: monospace;
+      margin-bottom: 0.375rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      background-color: #020617;
+      border: 1px solid #1e293b;
+      height: 0.375rem;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--color-blue), var(--color-emerald));
+      width: 0;
+      transition: width 0.15s;
+    }
+
+    .start-button {
+      display: none;
+      opacity: 0;
+      transform: scale(0.9);
+      margin-top: 2rem;
+      padding: 0.75rem 2rem;
+      background: linear-gradient(to right, var(--color-blue), #10b981);
+      color: white;
+      font-weight: bold;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      cursor: pointer;
+      box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+      transition: all 0.5s;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* --- HEADER & NAVIGATION --- */
+    .app-header {
+      height: 3.5rem;
+      background-color: var(--color-bg-header);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      z-index: 10;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .header-logo-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.5rem;
+      background-color: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-text h1 {
+      font-size: 0.875rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      color: #60a5fa;
+    }
+
+    .header-text p {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.625rem;
+      font-size: 0.625rem;
+      font-weight: 600;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: #34d399;
+      border-radius: 9999px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .control-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: background-color 0.2s;
+    }
+
+    .control-btn:hover {
+      background-color: #334155;
+    }
+
+    /* --- TAB NAVIGATION --- */
+    .tab-bar {
+      height: 3rem;
+      background-color: rgba(3, 7, 18, 0.4);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 1rem;
+    }
+
+    .tab-buttons {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.625rem 1.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background-color: transparent;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    .tab-btn.active {
+      border-color: rgba(51, 65, 85, 0.7) rgba(51, 65, 85, 0.7) transparent;
+      background-color: #0f172a;
+      color: #60a5fa;
+    }
+
+    .reset-lab-btn {
+      margin-bottom: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background-color: rgba(244, 63, 94, 0.1);
+      color: #fca5a5;
+      border-radius: 0.25rem;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      transition: all 0.2s;
+    }
+
+    .reset-lab-btn:hover {
+      background-color: var(--color-rose);
+      color: white;
+    }
+
+    /* --- MAIN CONTENT AREA --- */
+    .app-main {
+      flex: 1;
+      position: relative;
+      background: linear-gradient(to bottom, #0f172a, #030712);
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .tab-content {
+      position: absolute;
+      inset: 1rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* --- PANEL STYLING --- */
+    .panel {
+      background-color: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-fill {
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .panel-width-40 {
+      width: 40%;
+    }
+
+    .panel-title {
+      font-size: 0.875rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .text-blue { color: #60a5fa; }
+    .text-emerald { color: #34d399; }
+    .text-purple { color: #c084fc; }
+
+    .desc-text {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    /* --- MATH STYLING --- */
+    .math-block {
+      background-color: rgba(30, 58, 138, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      margin: 0.75rem 0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .math-item {
+      text-align: center;
+    }
+
+    .math-label {
+      display: block;
+      font-size: 0.625rem;
+      color: var(--color-text-secondary);
+    }
+
+    .math-formula {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.125rem;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+
+    .math-inline {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-weight: bold;
+    }
+
+    .bullet-list {
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      list-style-type: disc;
+      list-style-position: inside;
+      margin-left: 0.5rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: 0.375rem;
+    }
+
+    .bullet-highlight {
+      color: #60a5fa;
+      font-weight: bold;
+    }
+
+    /* --- TAB PROSEDUR STYLING --- */
+    .prosedur-grid {
+      display: grid;
+      grid-template-cols: repeat(3, 1fr);
+      gap: 1rem;
+      flex: 1;
+      margin: 1rem 0;
+    }
+
+    .step-card {
+      padding: 0.75rem;
+      background-color: rgba(15, 23, 42, 0.4);
+      border-radius: 0.75rem;
+      border: 1px solid var(--color-border);
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .step-badge {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .step-badge.blue { background-color: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    .step-badge.purple { background-color: rgba(168, 85, 247, 0.2); color: #c084fc; }
+    .step-badge.emerald { background-color: rgba(16, 185, 129, 0.2); color: #34d399; }
+
+    .step-text h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-text p {
+      font-size: 0.6875rem;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+    }
+
+    .alert-banner {
+      background-color: rgba(30, 58, 138, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.725rem;
+    }
+
+    /* --- WORKSPACE LAYOUT (TAB 3) --- */
+    .control-panel {
+      width: 33.333%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      margin-bottom: 1rem;
+    }
+
+    .control-group-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .slider {
+      width: 100%;
+      height: 0.375rem;
+      background-color: #1e293b;
+      border-radius: 0.5rem;
+      outline: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .slider-blue::-webkit-slider-thumb { background-color: var(--color-blue); }
+    .slider-purple::-webkit-slider-thumb { background-color: var(--color-purple); }
+
+    .slider-subinfo {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.55rem;
+      color: #64748b;
+      margin-top: 0.125rem;
+    }
+
+    .g-btn-grid {
+      display: grid;
+      grid-template-cols: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .g-btn {
+      padding: 0.375rem 0.25rem;
+      font-size: 0.625rem;
+      font-weight: 600;
+      border-radius: 0.25rem;
+      border: 1px solid #334155;
+      background-color: #1e293b;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .g-btn.active {
+      background-color: var(--color-blue);
+      border-color: #60a5fa;
+      color: white;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      color: #cbd5e1;
+      cursor: pointer;
+      margin-bottom: 0.375rem;
+    }
+
+    .checkbox-item input {
+      accent-color: var(--color-blue);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-emerald {
+      flex: 1;
+      padding: 0.5rem 1rem;
+      background-color: var(--color-emerald);
+      color: white;
+      font-weight: bold;
+      font-size: 0.75rem;
+      border-radius: 0.5rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-emerald:hover { background-color: var(--color-emerald-hover); }
+
+    /* --- CANVAS VIEWPORT --- */
+    .viewport {
+      flex: 1;
+      position: relative;
+      background-color: rgba(3, 7, 18, 0.4);
+      border: 1px solid rgba(51, 65, 85, 0.5);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, #0f172a 1px, transparent 1px), linear-gradient(to bottom, #0f172a 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.4;
+    }
+
+    .rig-roof {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1rem;
+      background-color: #334155;
+      border-bottom: 1px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+    }
+
+    .canvas-paint {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .live-data-box {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      background-color: rgba(3, 7, 18, 0.85);
+      border: 1px solid #1e293b;
+      padding: 0.375rem 0.625rem;
+      border-radius: 0.5rem;
+      font-family: monospace;
+      font-size: 0.625rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    /* --- RULER STYLING --- */
+    .ruler-drag {
+      position: absolute;
+      top: 2.5rem;
+      right: 1rem;
+      width: 3rem;
+      height: 16rem;
+      background-color: rgba(254, 240, 138, 0.95);
+      border: 1px solid #facc15;
+      color: #020617;
+      border-radius: 0.25rem 0 0 0.25rem;
+      padding: 0.25rem;
+      cursor: grab;
+      z-index: 20;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    .ruler-drag:active { cursor: grabbing; }
+
+    .ruler-ticks {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      font-family: monospace;
+      font-size: 0.5rem;
+      font-weight: bold;
+      position: relative;
+    }
+
+    .ruler-tick-mark {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #0f172a;
+      padding-top: 2px;
+    }
+
+    .ruler-tick-mark.half {
+      border-top-color: #64748b;
+    }
+
+    .ruler-tick-mark span {
+      pointer-events: none;
+    }
+
+    .ruler-drag-handle {
+      position: absolute;
+      left: -0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0.75rem;
+      height: 1.5rem;
+      background-color: #1e293b;
+      border-radius: 0.25rem 0 0 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    /* --- RIGHT COLUMN LAYOUT (TAB 3) --- */
+    .right-column {
+      width: 33.333%;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .chart-panel {
+      flex: 1;
+    }
+
+    .chart-view {
+      flex: 1;
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--color-border);
+      border-radius: 0.375rem;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .table-panel {
+      height: 42%;
+    }
+
+    .table-scroll-container {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid var(--color-border);
+      border-radius: 0.375rem;
+      background-color: rgba(15, 23, 42, 0.3);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.625rem;
+      text-align: center;
+    }
+
+    .data-table th {
+      background-color: #020617;
+      color: var(--color-text-secondary);
+      padding: 0.25rem;
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .data-table td {
+      padding: 0.375rem 0.25rem;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    /* --- EVALUASI MANDIRI (TAB 4) --- */
+    .lkpd-grid {
+      display: grid;
+      grid-template-cols: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .question-card {
+      padding: 0.75rem;
+      background-color: rgba(15, 23, 42, 0.8);
+      border-radius: 0.75rem;
+      border: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .question-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.125rem 0.5rem;
+      font-size: 0.55rem;
+      font-weight: 600;
+      border-radius: 0.25rem;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .question-badge.blue { background-color: rgba(59, 130, 246, 0.1); color: #93c5fd; }
+    .question-badge.purple { background-color: rgba(168, 85, 247, 0.1); color: #d8b4fe; }
+
+    .question-text {
+      font-size: 0.7rem;
+      color: #e2e8f0;
+      line-height: 1.4;
+      margin: 0.5rem 0;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .input-label {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    .math-input {
+      background-color: #020617;
+      color: white;
+      border: 1px solid #475569;
+      border-radius: 0.25rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      width: 9rem;
+      outline: none;
+    }
+
+    .math-input:focus {
+      border-color: var(--color-blue);
+    }
+
+    .answer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    .btn-verify {
+      padding: 0.25rem 0.75rem;
+      background-color: var(--color-blue);
+      color: white;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 0.25rem;
+      cursor: pointer;
+    }
+
+    .btn-verify:hover { background-color: var(--color-blue-hover); }
+
+    .feedback-text {
+      font-size: 0.6875rem;
+      font-weight: bold;
+    }
+
+    /* --- PROFILE DEVELOPER (TAB 5) --- */
+    .dev-profile-container {
+      width: 33.333%;
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--color-border);
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .orbit-container {
+      position: relative;
+      width: 9rem;
+      height: 9rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      animation: spin 10s linear infinite;
+    }
+
+    .orbit-ring.reverse {
+      border-style: dashed;
+      border-color: rgba(16, 185, 129, 0.2);
+      animation-duration: 15s;
+      animation-direction: reverse;
+    }
+
+    .avatar-wrapper {
+      position: absolute;
+      inset: 0.5rem;
+      border-radius: 50%;
+      background-color: #ffffff; /* Latar belakang putih bersih */
+      border: 1px solid rgba(100, 116, 139, 0.5);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%; /* Fokus optimal pada wajah dan postur */
+      transform: scale(1.1);
+      transition: transform 0.5s;
+    }
+
+    .avatar-wrapper:hover .avatar-img {
+      transform: scale(1.2);
+    }
+
+    .avatar-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.3) 35%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .dev-name {
+      font-size: 1rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .dev-title {
+      font-size: 0.625rem;
+      color: var(--color-text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.125rem;
+    }
+
+    .dev-btn {
+      margin-top: 0.75rem;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.625rem;
+      font-weight: bold;
+      background-color: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      transition: all 0.2s;
+    }
+
+    .dev-btn:hover {
+      background-color: #334155;
+      color: white;
+    }
+
+    .dev-details {
+      flex: 1;
+      background-color: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--color-border);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tech-tag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-top: 0.5rem;
+    }
+
+    .tech-tag {
+      padding: 0.125rem 0.5rem;
+      font-size: 0.55rem;
+      font-weight: 600;
+      background-color: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      color: #cbd5e1;
+      border-radius: 0.25rem;
+    }
+
+    /* --- ANIMATIONS --- */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="no-scrollbar">
+
+  <div class="app-container">
+    
+    <!-- SPLASH SCREEN OVERLAY (Offline & Autoloader) -->
+    <div id="splashScreen" class="splash-screen">
+      <div class="splash-glow"></div>
+      
+      <div class="splash-content">
+        <div class="logo-container">
+          <!-- Inline SVG Logo: Calculator & Physics Gear -->
+          <svg class="text-blue" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="9" x2="15" y2="9"/>
+            <line x1="9" y1="13" x2="15" y2="13"/>
+            <line x1="9" y1="17" x2="15" y2="17"/>
+            <line x1="12" y1="9" x2="12" y2="17"/>
+          </svg>
+        </div>
+        <h2 class="app-title-main">LAB MAYA FISIKA</h2>
+        <p class="app-subtitle">Hukum Hooke & Elastisitas Pegas</p>
+        
+        <!-- Loading Progress -->
+        <div id="loadingContainer" class="loading-container">
+          <div class="loading-info">
+            <span id="loadingStatus">Menginisialisasi modul...</span>
+            <span id="loadingPercentage">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="loadingBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Start Button (Diperlihatkan saat Loading selesai) -->
+        <button id="startBtn" onclick="launchLab()" class="start-button">
+          <span>Mulai Eksperimen</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- HEADER BAR -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="header-logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="9" x2="15" y2="9"/>
+            <line x1="9" y1="13" x2="15" y2="13"/>
+            <line x1="9" y1="17" x2="15" y2="17"/>
+            <line x1="12" y1="9" x2="12" y2="17"/>
+          </svg>
+        </div>
+        <div class="header-text">
+          <h1>LAB MAYA INTERAKTIF</h1>
+          <p>Hukum Hooke & Elastisitas Pegas</p>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <span class="badge">Fase F - Kelas XI</span>
+        <button id="soundToggleBtn" onclick="toggleMute()" class="control-btn" title="Toggle Suara">
+          <svg id="soundIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tab-bar">
+      <div class="tab-buttons">
+        <button onclick="switchTab('teori')" id="tab-teori" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Teori Dasar
+        </button>
+        <button onclick="switchTab('prosedur')" id="tab-prosedur" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Prosedur
+        </button>
+        <button onclick="switchTab('simulasi')" id="tab-simulasi" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M12 3v18M8 21h8M4 10h16"/></svg>
+          Ruang Simulasi
+        </button>
+        <button onclick="switchTab('lkpd')" id="tab-lkpd" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          LKPD Mandiri
+        </button>
+        <button onclick="switchTab('pengembang')" id="tab-pengembang" class="tab-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Pengembang
+        </button>
+      </div>
+      
+      <button onclick="resetAllData()" class="reset-lab-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        Reset Lab
+      </button>
+    </nav>
+
+    <!-- CONTENT DISPLAY CONTAINER -->
+    <main class="app-main">
+      
+      <!-- TAB 1: TEORI DASAR (Offline-rendered Math) -->
+      <section id="content-teori" class="tab-content hidden">
+        <div class="panel panel-fill">
+          <div>
+            <h3 class="panel-title text-blue">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              Pengenalan Hukum Hooke
+            </h3>
+            <p class="desc-text">
+              Jika sebuah gaya eksternal diberikan pada pegas, pegas akan meregang atau merapat. Hukum Hooke menyatakan bahwa dalam batas elastisitas suatu bahan, gaya pemulih (<span class="math-inline">F<sub>p</sub></span>) yang timbul pada pegas berbanding lurus dengan pertambahan panjang pegas (<span class="math-inline">&Delta;x</span>) namun arahnya berlawanan.
+            </p>
+            
+            <div class="math-block">
+              <div class="math-item">
+                <span class="math-label">Persamaan Gaya Tarik</span>
+                <span class="math-formula text-blue">F = k &middot; &Delta;x</span>
+              </div>
+              <div style="width: 1px; height: 2rem; background-color: var(--color-border);"></div>
+              <div class="math-item">
+                <span class="math-label">Persamaan Gaya Pemulih</span>
+                <span class="math-formula text-emerald">F<sub>p</sub> = -k &middot; &Delta;x</span>
+              </div>
+            </div>
+            
+            <p class="desc-text" style="font-weight: 500; margin-bottom: 0.25rem;">Dimana:</p>
+            <ul class="bullet-list">
+              <li><span class="bullet-highlight">F</span> = Gaya tarik yang bekerja pada pegas (Newton)</li>
+              <li><span class="bullet-highlight">k</span> = Konstanta elastisitas / kekakuan pegas (N/m)</li>
+              <li><span class="bullet-highlight">&Delta;x</span> = Pertambahan panjang pegas (<span class="math-inline">x<sub>akhir</sub> - x<sub>awal</sub></span>) (meter)</li>
+            </ul>
+          </div>
+          <div style="font-size: 0.625rem; color: #64748b; background-color: rgba(15,23,42,0.4); padding: 0.5rem; border-radius: 0.25rem; border: 1px solid var(--color-border);">
+            *Catatan: Jika beban melampaui batas elastisitas, pegas akan mengalami deformasi plastis (permanen) atau patah.
+          </div>
+        </div>
+
+        <div class="panel panel-width-40" style="align-items: center; justify-content: center; text-align: center;">
+          <span style="font-size: 0.75rem; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 0.75rem;">Sifat Elastis vs Plastis</span>
+          <div style="display: grid; grid-template-cols: 1fr 1fr; gap: 0.75rem; width: 100%;">
+            <div style="padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); border-radius: 0.5rem; border: 1px solid var(--color-border); display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+              <svg class="text-blue" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span style="font-size: 0.75rem; font-weight: bold; color: #e2e8f0;">Elastis</span>
+              <p style="font-size: 0.625rem; color: #94a3b8; line-height: 1.3;">Kembali ke bentuk semula ketika gaya ditiadakan (cth: Pegas, Karet).</p>
+            </div>
+            <div style="padding: 0.75rem; background-color: rgba(15, 23, 42, 0.8); border-radius: 0.5rem; border: 1px solid var(--color-border); display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+              <svg style="color: var(--color-rose);" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"/><path d="M19 9 11 1V5l-4 4"/></svg>
+              <span style="font-size: 0.75rem; font-weight: bold; color: #e2e8f0;">Plastis</span>
+              <p style="font-size: 0.625rem; color: #94a3b8; line-height: 1.3;">Mengalami perubahan bentuk permanen setelah dikenai gaya (cth: Plastisin, Lilin).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PROSEDUR EKSPERIMEN -->
+      <section id="content-prosedur" class="tab-content hidden">
+        <div class="panel panel-fill" style="width: 100%;">
+          <h3 class="panel-title text-emerald">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+            Langkah-Langkah Eksperimen Virtual
+          </h3>
+          
+          <div class="prosedur-grid">
+            <div class="step-card">
+              <div class="step-badge blue">1</div>
+              <div class="step-text">
+                <h4>Pilih Konfigurasi Pegas</h4>
+                <p>Sesuaikan nilai slider Konstanta Pegas (kekakuan k) dan tetapkan kekuatan gravitasi (g) lingkungan.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-badge purple">2</div>
+              <div class="step-text">
+                <h4>Gantung Beban Gantung</h4>
+                <p>Geser pengatur Massa Beban (m) untuk memberikan tarikan gaya berat gravitasi eksternal terhadap ujung pegas.</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-badge emerald">3</div>
+              <div class="step-text">
+                <h4>Ukur dan Catat</h4>
+                <p>Geser penggaris kuning secara vertikal untuk mengukur panjang mulur pegas secara presisi, lalu klik "Catat Data".</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-banner">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>
+              <strong>Misi Eksperimen:</strong> Analisis pola linear grafik gaya berat beban (<span class="math-inline">F = m &middot; g</span>) terhadap pertambahan panjang (<span class="math-inline">&Delta;x</span>). Kerjakan LKPD evaluasi jika pengamatan Anda telah selesai.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: RUANG SIMULASI UTAMA (Standalone Physics Platform) -->
+      <section id="content-simulasi" class="tab-content">
+        
+        <!-- Parameter Controllers -->
+        <div class="panel control-panel">
+          <div>
+            <h3 class="panel-title text-blue" style="font-size: 0.75rem; margin-bottom: 0.75rem;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+              Kontrol Parameter
+            </h3>
+            
+            <!-- Konstanta Pegas (k) -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <span style="color: #cbd5e1;">Konstanta Pegas (k)</span>
+                <span class="text-blue font-bold" id="kVal" style="font-family: monospace;">100 N/m</span>
+              </div>
+              <input type="range" id="kSlider" min="50" max="300" step="10" value="100" oninput="updateParameters()" class="slider slider-blue">
+              <div class="slider-subinfo">
+                <span>50 N/m (Lunak)</span>
+                <span>300 N/m (Kaku)</span>
+              </div>
+            </div>
+
+            <!-- Massa Beban (m) -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <span style="color: #cbd5e1;">Massa Beban (m)</span>
+                <span class="text-purple font-bold" id="mVal" style="font-family: monospace;">150 gram</span>
+              </div>
+              <input type="range" id="mSlider" min="50" max="500" step="25" value="150" oninput="updateParameters()" class="slider slider-purple">
+              <div class="slider-subinfo">
+                <span>50 g</span>
+                <span>500 g</span>
+              </div>
+            </div>
+
+            <!-- Lingkungan Gravitasi (g) -->
+            <div class="control-group">
+              <span style="font-size: 0.7rem; color: #cbd5e1; display: block; margin-bottom: 0.25rem;">Lingkungan Gravitasi</span>
+              <div class="g-btn-grid">
+                <button onclick="setGravity(9.8)" id="g-earth" class="g-btn active">Bumi (9.8 m/s²)</button>
+                <button onclick="setGravity(1.6)" id="g-moon" class="g-btn">Bulan (1.6 m/s²)</button>
+                <button onclick="setGravity(24.8)" id="g-jupiter" class="g-btn">Yupiter (24.8)</button>
+              </div>
+            </div>
+
+            <!-- Tampilan Pilihan Helper -->
+            <div class="control-group" style="margin-bottom: 0;">
+              <span style="font-size: 0.7rem; color: #64748b; display: block; margin-bottom: 0.25rem;">Visualisasi Bantuan</span>
+              <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <label class="checkbox-item">
+                  <input type="checkbox" id="showForces" checked onchange="updateParameters()">
+                  <span>Tampilkan Vektor Gaya (F)</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" id="showDisplacement" checked onchange="updateParameters()">
+                  <span>Tampilkan Garis Acuan</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-row">
+            <button onclick="recordData()" class="btn-emerald">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Catat Data
+            </button>
+            <button onclick="resetSimulation()" class="control-btn" title="Atur Ulang Simulasi">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Viewport (Interactive Spring) -->
+        <div class="viewport">
+          <div class="grid-lines"></div>
+          <div class="rig-roof">PENOPANG RIGID</div>
+          
+          <div style="flex: 1; position: relative; overflow: hidden; display: flex; justify-content: center;">
+            <canvas id="springCanvas" class="canvas-paint"></canvas>
+            
+            <!-- Realtime Telemetry HUD -->
+            <div class="live-data-box">
+              <div style="display: flex; justify-content: space-between; gap: 1rem;">
+                <span class="text-slate-400">Gaya Beban (F_g):</span><span class="text-purple-400 font-bold" id="liveForce">0.00 N</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 1rem;">
+                <span class="text-slate-400">Mulur (&Delta;x):</span><span class="text-emerald-400 font-bold" id="liveStretch">0.00 cm</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drag Ruler (Offline Independent) -->
+          <div id="ruler" class="ruler-drag">
+            <div class="ruler-ticks">
+              <div class="ruler-tick-mark"><span>0 cm</span><div style="width: 8px; height: 1px; background-color: #000;"></div></div>
+              <div class="ruler-tick-mark half"><span>5 cm</span><div style="width: 5px; height: 1px; background-color: #000;"></div></div>
+              <div class="ruler-tick-mark"><span>10 cm</span><div style="width: 8px; height: 1px; background-color: #000;"></div></div>
+              <div class="ruler-tick-mark half"><span>15 cm</span><div style="width: 5px; height: 1px; background-color: #000;"></div></div>
+              <div class="ruler-tick-mark"><span>20 cm</span><div style="width: 8px; height: 1px; background-color: #000;"></div></div>
+              <div class="ruler-tick-mark half"><span>25 cm</span><div style="width: 5px; height: 1px; background-color: #000;"></div></div>
+              <div class="ruler-tick-mark"><span>30 cm</span><div style="width: 8px; height: 1px; background-color: #000;"></div></div>
+              
+              <div class="ruler-drag-handle">
+                <svg width="8" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="8 4 16 12 8 20"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: SVG Graph & Table -->
+        <div class="right-column">
+          <!-- Live SVG Graph -->
+          <div class="panel chart-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+              <span style="font-size: 0.75rem; font-weight: bold; color: #e2e8f0;">Grafik F vs &Delta;x</span>
+              <span style="font-size: 0.625rem; color: #34d399;">Gradient = k (N/m)</span>
+            </div>
+            <div class="chart-view">
+              <svg id="graphSvg" style="width: 100%; height: 100%;" viewBox="0 0 200 150">
+                <!-- Grid Lines -->
+                <line x1="25" y1="15" x2="25" y2="130" stroke="#334155" stroke-width="1"/>
+                <line x1="25" y1="130" x2="190" y2="130" stroke="#334155" stroke-width="1"/>
+                
+                <!-- Axis Labels -->
+                <text x="185" y="142" fill="#94a3b8" font-size="7" text-anchor="end">&Delta;x (m)</text>
+                <text x="6" y="20" fill="#94a3b8" font-size="7" transform="rotate(-90 6 20)" text-anchor="end">F (N)</text>
+                
+                <!-- Dynamic trendline -->
+                <path id="graphTrendline" d="" fill="none" stroke="#3b82f6" stroke-dasharray="2" stroke-width="1" style="opacity: 0.7;"/>
+                <g id="graphPoints"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Realtime Table -->
+          <div class="panel table-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+              <span style="font-size: 0.75rem; font-weight: bold; color: #e2e8f0;">Tabel Data Hasil</span>
+              <button onclick="clearTable()" style="background: none; border: none; font-size: 0.625rem; color: #f87171; cursor: pointer;">Hapus Semua</button>
+            </div>
+            <div class="table-scroll-container no-scrollbar">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>F (N)</th>
+                    <th>&Delta;x (cm)</th>
+                    <th>k (N/m)</th>
+                  </tr>
+                </thead>
+                <tbody id="dataTableBody">
+                  <tr id="emptyRow">
+                    <td colspan="4" style="color: #64748b; font-style: italic; padding: 1.5rem 0;">Belum ada data dicatat</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 4: LKPD EVALUASI MANDIRI -->
+      <section id="content-lkpd" class="tab-content hidden">
+        <div class="panel panel-fill" style="width: 100%;">
+          <div>
+            <h3 class="panel-title text-blue">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Evaluasi Mandiri Hukum Hooke
+            </h3>
+            <p class="desc-text" style="margin-bottom: 0.5rem;">
+              Gunakan pemahaman dari data pengamatan **Simulasi** untuk menguji ketepatan kalkulasi teoretis berikut.
+            </p>
+            
+            <div class="lkpd-grid">
+              <!-- Kasus 1 -->
+              <div class="question-card">
+                <div>
+                  <span class="question-badge blue">Kasus Studi 1</span>
+                  <p class="question-text">
+                    Sebuah pegas memiliki konstanta pegas sebesar <strong class="text-blue">120 N/m</strong>. Jika digantungkan beban dengan berat <strong class="text-purple">6 Newton</strong>, tentukan pertambahan panjang pegas (&Delta;x) tersebut!
+                  </p>
+                  <div class="input-row">
+                    <span class="input-label">&Delta;x =</span>
+                    <input type="number" id="ans1" step="0.01" placeholder="Dalam meter..." class="math-input">
+                    <span style="font-size: 0.75rem;">meter</span>
+                  </div>
+                </div>
+                <div class="answer-actions">
+                  <button onclick="checkAnswer(1, 0.05)" class="btn-verify">Periksa Jawaban</button>
+                  <span id="feedback1" class="feedback-text"></span>
+                </div>
+              </div>
+
+              <!-- Kasus 2 -->
+              <div class="question-card">
+                <div>
+                  <span class="question-badge purple">Kasus Studi 2</span>
+                  <p class="question-text">
+                    Suatu beban bermassa <strong class="text-purple">200 gram (0.2 kg)</strong> digantung di Bumi (g = 9.8 m/s²), dan pegas bertambah panjang <strong class="text-emerald">4.9 cm (0.049 m)</strong>. Tentukan nilai konstanta pegas (k)!
+                  </p>
+                  <div class="input-row">
+                    <span class="input-label">k =</span>
+                    <input type="number" id="ans2" step="1" placeholder="Dalam N/m..." class="math-input">
+                    <span style="font-size: 0.75rem;">N/m</span>
+                  </div>
+                </div>
+                <div class="answer-actions">
+                  <button onclick="checkAnswer(2, 40)" class="btn-verify">Periksa Jawaban</button>
+                  <span id="feedback2" class="feedback-text"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; background-color: rgba(3,7,18,0.5); padding: 0.5rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--color-border); margin-top: 0.75rem;">
+            <span style="font-size: 0.625rem; color: #64748b;">Evaluasi otomatis dihitung dengan tingkat akurasi presisi fisika.</span>
+            <button onclick="resetAnswers()" style="background: none; border: none; font-size: 0.625rem; color: #94a3b8; cursor: pointer; display: flex; align-items: center; gap: 0.25rem;">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Bersihkan Jawaban
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: DETAIL PENGEMBANG -->
+      <section id="content-pengembang" class="tab-content hidden">
+        <div class="flex-1 flex gap-6 items-stretch" style="width: 100%;">
+          
+          <!-- Profile Card -->
+          <div class="dev-profile-container">
+            <div class="orbit-container">
+              <div class="orbit-ring"></div>
+              <div class="orbit-ring reverse"></div>
+              
+              <!-- Smart Circle Frame (Designed for Light Background Image) -->
+              <div class="avatar-wrapper animate-pulse-glow" style="background-color: #ffffff;">
+                <!-- Foto Siti Rachmah dimuat langsung dari tautan Blogger dengan fallback multi-level -->
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIuSwFgROQAuApvwffzuBuL7VXDLJVgoIAWdCau8EgmIzNCosdrROw41VZxmgenEduwXWV6tqJAsAjdCM23v4Evgqqse7MJ3qkpQYNOmLfreJbw8Cmw80x93iSHet7FbMTtgyQ-u-dAwLEw0dm4l363IRUQWfXN4Gkt_4MM7vCNcuxXyPV7odTaZiWtxQ/s1316/SIti%20Rachmah.jpg" alt="Siti Rachmah" class="avatar-img" style="object-position: center 10%; transform: scale(1.1);" onerror="this.onerror=null; this.src='assets/images/Screenshot_13.jpg'; this.onerror=function(){this.onerror=null; this.src='assets/images/SIti Rachmah.jpg'; this.onerror=function(){this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\' fill=\'%23ffffff\'><rect width=\'100\' height=\'100\'/><circle cx=\'50\' cy=\'40\' r=\'20\' fill=\'%23334155\'/><path d=\'M20,90 C20,70 35,60 50,60 C65,60 80,70 80,90 Z\' fill=\'%23334155\'/><text x=\'50\' y=\'85\' fill=\'%233b82f6\' font-size=\'10\' font-family=\'sans-serif\' text-anchor=\'middle\' font-weight=\'bold\'>SR</text></svg>';};}" />
+                <div class="avatar-gradient" style="background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.3) 35%, transparent 70%);"></div>
+              </div>
+            </div>
+
+            <h4 class="dev-name">Siti Rachmah</h4>
+            <p class="dev-title">Pendidik & Pengembang Media</p>
+            
+            <button onclick="greetDeveloper()" class="dev-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+              <span>Kirim Sapaan</span>
+            </button>
+            <span id="greetFeedback" class="feedback-text" style="position: absolute; bottom: 0.5rem; opacity: 0; transition: opacity 0.3s; color: var(--color-emerald);"></span>
+          </div>
+
+          <!-- Dev Details Sheet -->
+          <div class="dev-details">
+            <div>
+              <h4 class="panel-title text-blue" style="font-size: 0.75rem; margin-bottom: 0.5rem;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+                Visi Pembelajaran Digital
+              </h4>
+              <p class="desc-text" style="font-size: 0.725rem;">
+                "Mewujudkan pembelajaran Fisika yang konkret, menyenangkan, dan mudah dieksplorasi oleh siswa secara mandiri melalui pemodelan simulasi interaktif."
+              </p>
+
+              <h4 class="panel-title text-emerald" style="font-size: 0.75rem; margin-bottom: 0.5rem; margin-top: 0.75rem;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Arsitektur Fitur Lab
+              </h4>
+              <ul class="bullet-list" style="font-size: 0.6875rem;">
+                <li>Engine Fisika Pegas Real-time berbasis algoritma Damped Harmonic Motion.</li>
+                <li>Papan Koordinat Linier Interaktif berbasis SVG dinamis.</li>
+                <li>Audio Synthesizer Mandiri terintegrasi langsung melalui Web Audio API.</li>
+              </ul>
+            </div>
+
+            <!-- Offline Tech Tags -->
+            <div>
+              <h4 style="font-size: 0.55rem; font-weight: bold; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">Teknologi Standalone</h4>
+              <div class="tech-tag-container">
+                <span class="tech-tag">HTML5 Canvas</span>
+                <span class="tech-tag">Pure CSS3</span>
+                <span class="tech-tag">Web Audio API</span>
+                <span class="tech-tag">JavaScript ES6</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- OFFLINE SOUNDS & PHYSICS ENGINE -->
+  <script>
+    // Offline Synthesizer System
+    let audioCtx = null;
+    let isMuted = false;
+
+    // Memetakan file fisik dari folder assets/sound/
+    const soundAssets = {
+      click: 'assets/sound/click.mp3',
+      reset: 'assets/sound/reset.mp3',
+      success: 'assets/sound/success.mp3',
+      fail: 'assets/sound/fail.mp3',
+      stretch: 'assets/sound/stretch.mp3'
+    };
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      const soundIcon = document.getElementById('soundIcon');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      
+      if (isMuted) {
+        // SVG: Volume Mute representation
+        soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        `;
+        soundToggleBtn.style.borderColor = 'rgba(244, 63, 94, 0.4)';
+        soundToggleBtn.style.backgroundColor = 'rgba(244, 63, 94, 0.1)';
+        soundIcon.style.color = '#f87171';
+      } else {
+        // SVG: Volume Active representation
+        soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        `;
+        soundToggleBtn.style.borderColor = '#334155';
+        soundToggleBtn.style.backgroundColor = '#1e293b';
+        soundIcon.style.color = '#cbd5e1';
+        triggerPlay('click'); 
+      }
+    }
+
+    // Fungsi pemutar audio dengan fallback otomatis ke synthesizer lokal jika file fisik tidak ditemukan
+    function triggerPlay(soundName, synthFallbackParams = null) {
+      if (isMuted) return;
+      
+      // Coba putar file fisik dari assets/sound/
+      const audio = new Audio(soundAssets[soundName]);
+      audio.volume = 0.25;
+      
+      audio.play().catch(err => {
+        // Jika pemutaran gagal (karena belum meletakkan berkas fisik .mp3), jalankan fallback sintesis suara Web Audio API
+        if (synthFallbackParams) {
+          playSynthSound(synthFallbackParams.freq, synthFallbackParams.type, synthFallbackParams.duration, synthFallbackParams.slideToFreq);
+        } else {
+          // Fallback bawaan default untuk 'click'
+          playSynthSound(800, 'sine', 0.08);
+        }
+      });
+    }
+
+    // Fungsi generator suara sintesis
+    function playSynthSound(freq, type, duration, slideToFreq = null) {
+      if (isMuted) return;
+      initAudio();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        
+        if (slideToFreq) {
+          osc.frequency.exponentialRampToValueAtTime(slideToFreq, audioCtx.currentTime + duration);
+        }
+        
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        console.log("Web Audio API blocked by security sandbox", e);
+      }
+    }
+
+    // Sound FX Palette
+    const soundEffects = {
+      click: () => triggerPlay('click', { freq: 800, type: 'sine', duration: 0.08 }),
+      reset: () => triggerPlay('reset', { freq: 300, type: 'triangle', duration: 0.25, slideToFreq: 100 }),
+      success: () => {
+        // Untuk melodi sekuensial yang merdu
+        triggerPlay('success');
+        playSynthSound(523.25, 'sine', 0.1); // C5
+        setTimeout(() => playSynthSound(659.25, 'sine', 0.12), 80); // E5
+        setTimeout(() => playSynthSound(783.99, 'sine', 0.2), 160); // G5
+      },
+      fail: () => {
+        triggerPlay('fail');
+        playSynthSound(220, 'sawtooth', 0.15);
+        setTimeout(() => playSynthSound(180, 'sawtooth', 0.2), 120);
+      },
+      springStretch: (k) => {
+        const baseFreq = 150 + (k * 1.5);
+        triggerPlay('stretch', { freq: baseFreq, type: 'triangle', duration: 0.25, slideToFreq: baseFreq * 0.7 });
+      }
+    };
+
+    // Physics Constants
+    let k = 100; // N/m
+    let m = 0.15; // kg
+    let g = 9.8; // m/s²
+    let recordedPoints = [];
+
+    // Verlet Oscillation Variables
+    let springY = 40;
+    let springVelocity = 0;
+    let targetY = 40;
+    const restLength = 100;
+    const maxStretchPx = 130;
+    
+    let isDraggingRuler = false;
+    let rulerStartY = 0;
+    let rulerStartTop = 40;
+
+    const canvas = document.getElementById('springCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+
+    // Life-cycle Start
+    window.addEventListener('load', () => {
+      switchTab('teori');
+      resizeCanvas();
+      setupRulerDrag();
+      requestAnimationFrame(physicsAnimationLoop);
+      startLoadingSequence();
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Simulated Offline Loader
+    function startLoadingSequence() {
+      const loadingBar = document.getElementById('loadingBar');
+      const loadingPercentage = document.getElementById('loadingPercentage');
+      const loadingStatus = document.getElementById('loadingStatus');
+      const startBtn = document.getElementById('startBtn');
+      const loadingContainer = document.getElementById('loadingContainer');
+
+      const statusMessages = [
+        "Inisialisasi sistem...",
+        "Kalibrasi pegas virtual...",
+        "Menghubungkan sensor gaya...",
+        "Menyelaraskan penggaris...",
+        "Sistem Siap Offline!"
+      ];
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 15) + 5;
+        
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          
+          loadingBar.style.width = '100%';
+          loadingPercentage.innerText = '100%';
+          loadingStatus.innerText = statusMessages[statusMessages.length - 1];
+          
+          setTimeout(() => {
+            soundEffects.success();
+            loadingContainer.style.opacity = '0';
+            loadingContainer.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+              loadingContainer.style.display = 'none';
+              startBtn.style.display = 'flex';
+              setTimeout(() => {
+                startBtn.style.opacity = '1';
+                startBtn.style.transform = 'scale(1)';
+              }, 50);
+            }, 300);
+          }, 350);
+        } else {
+          loadingBar.style.width = progress + '%';
+          loadingPercentage.innerText = progress + '%';
+          const msgIdx = Math.min(Math.floor((progress / 100) * statusMessages.length), statusMessages.length - 1);
+          loadingStatus.innerText = statusMessages[msgIdx];
+          
+          if (progress % 2 === 0) {
+            playSynthSound(250 + (progress * 5), 'sine', 0.02);
+          }
+        }
+      }, 100);
+    }
+
+    function launchLab() {
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      playSynthSound(180, 'sawtooth', 0.5, 800);
+
+      const splash = document.getElementById('splashScreen');
+      splash.style.opacity = '0';
+      splash.style.transform = 'scale(1.05)';
+      splash.style.pointerEvents = 'none';
+      
+      setTimeout(() => splash.remove(), 700);
+    }
+
+    // Switch Tabs
+    function switchTab(tabId) {
+      soundEffects.click();
+      
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById('content-' + tabId).classList.remove('hidden');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+
+    // Drag Ruler Handler
+    function setupRulerDrag() {
+      const ruler = document.getElementById('ruler');
+      
+      const onStart = (e) => {
+        isDraggingRuler = true;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        rulerStartY = clientY;
+        rulerStartTop = ruler.offsetTop;
+      };
+
+      const onMove = (e) => {
+        if (!isDraggingRuler) return;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const deltaY = clientY - rulerStartY;
+        let newTop = rulerStartTop + deltaY;
+        
+        const parentHeight = ruler.parentElement.clientHeight;
+        if (newTop > 20 && newTop < (parentHeight - ruler.clientHeight - 10)) {
+          ruler.style.top = newTop + 'px';
+        }
+      };
+
+      const onEnd = () => { isDraggingRuler = false; };
+
+      ruler.addEventListener('mousedown', onStart);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+
+      ruler.addEventListener('touchstart', onStart);
+      window.addEventListener('touchmove', onMove);
+      window.addEventListener('touchend', onEnd);
+    }
+
+    // Calculations & State updates
+    function updateParameters() {
+      k = parseFloat(document.getElementById('kSlider').value);
+      m = parseFloat(document.getElementById('mSlider').value) / 1000;
+      
+      document.getElementById('kVal').innerText = k + " N/m";
+      document.getElementById('mVal').innerText = (m * 1000).toFixed(0) + " gram";
+
+      const force = m * g;
+      const stretchMeter = force / k;
+      const stretchCm = stretchMeter * 100;
+      
+      document.getElementById('liveForce').innerText = force.toFixed(2) + " N";
+      document.getElementById('liveStretch').innerText = stretchCm.toFixed(2) + " cm";
+
+      const targetStretchPx = stretchMeter * 350;
+      targetY = 40 + restLength + Math.min(targetStretchPx, maxStretchPx);
+
+      soundEffects.springStretch(k);
+    }
+
+    // Set Gravity
+    function setGravity(val) {
+      soundEffects.click();
+      g = val;
+      
+      document.querySelectorAll('.g-btn').forEach(btn => btn.classList.remove('active'));
+
+      if (val === 9.8) document.getElementById('g-earth').classList.add('active');
+      if (val === 1.6) document.getElementById('g-moon').classList.add('active');
+      if (val === 24.8) document.getElementById('g-jupiter').classList.add('active');
+
+      updateParameters();
+    }
+
+    // Animation loop (Verlet Physics)
+    function physicsAnimationLoop() {
+      const displacement = springY - targetY;
+      const springForce = -0.08 * displacement;
+      const damping = 0.90;
+      
+      springVelocity = (springVelocity + springForce) * damping;
+      springY += springVelocity;
+
+      drawSimulation();
+      requestAnimationFrame(physicsAnimationLoop);
+    }
+
+    // Render spring visualization
+    function drawSimulation() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const centerX = canvas.width / 2;
+      const startY = 20;
+      const endY = springY;
+
+      const showDisplacement = document.getElementById('showDisplacement').checked;
+      if (showDisplacement) {
+        const unstretchedY = startY + restLength;
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.4)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(centerX - 80, unstretchedY);
+        ctx.lineTo(centerX + 80, unstretchedY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.9)';
+        ctx.font = '8px monospace';
+        ctx.fillText('Titik Acuan Awal (0 cm)', centerX - 120, unstretchedY + 3);
+
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.5)';
+        ctx.beginPath();
+        ctx.moveTo(centerX - 80, endY);
+        ctx.lineTo(centerX + 80, endY);
+        ctx.stroke();
+        
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.9)';
+        ctx.fillText('Titik Regangan Akhir', centerX - 110, endY - 5);
+      }
+
+      const showForces = document.getElementById('showForces').checked;
+      if (showForces && endY > (startY + restLength)) {
+        // Gravitational vector arrow
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(centerX + 35, endY);
+        ctx.lineTo(centerX + 35, endY + 40);
+        ctx.stroke();
+        
+        ctx.fillStyle = '#c084fc';
+        ctx.beginPath();
+        ctx.moveTo(centerX + 31, endY + 35);
+        ctx.lineTo(centerX + 35, endY + 42);
+        ctx.lineTo(centerX + 39, endY + 35);
+        ctx.fill();
+        ctx.font = 'bold 8px sans-serif';
+        ctx.fillText('F_g (Gaya Tarik)', centerX + 43, endY + 30);
+
+        // Restoring vector arrow
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(centerX - 35, endY);
+        ctx.lineTo(centerX - 35, endY - 40);
+        ctx.stroke();
+        
+        ctx.fillStyle = '#3b82f6';
+        ctx.beginPath();
+        ctx.moveTo(centerX - 39, endY - 35);
+        ctx.lineTo(centerX - 35, endY - 42);
+        ctx.lineTo(centerX - 31, endY - 35);
+        ctx.fill();
+        ctx.fillText('F_p (Gaya Pemulih)', centerX - 115, endY - 30);
+      }
+
+      // Render coiled spring structure
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3.5;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(centerX, startY);
+      ctx.lineTo(centerX, startY + 10);
+
+      const numCoils = 14;
+      const springSpan = endY - startY - 20;
+      const segmentHeight = springSpan / numCoils;
+      const springWidth = 18;
+
+      for (let i = 0; i < numCoils; i++) {
+        const currY = startY + 10 + (i * segmentHeight);
+        const nextY = currY + segmentHeight;
+        const direction = i % 2 === 0 ? 1 : -1;
+        
+        ctx.bezierCurveTo(
+          centerX + springWidth * direction, currY + segmentHeight * 0.2,
+          centerX - springWidth * direction, currY + segmentHeight * 0.8,
+          centerX, nextY
+        );
+      }
+
+      ctx.lineTo(centerX, endY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.arc(centerX, endY, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Heavy Load Weight blocks
+      const loadWidth = 36;
+      const loadHeight = 24;
+      ctx.fillStyle = '#a855f7';
+      ctx.strokeStyle = '#c084fc';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(centerX, endY + 4, 6, 0, Math.PI, true);
+      ctx.stroke();
+      
+      ctx.fillRect(centerX - loadWidth/2, endY + 10, loadWidth, loadHeight);
+      ctx.strokeRect(centerX - loadWidth/2, endY + 10, loadWidth, loadHeight);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 8px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText((m * 1000).toFixed(0) + "g", centerX, endY + 24);
+    }
+
+    // Chart Point Data Plotter
+    function recordData() {
+      soundEffects.click();
+      
+      const force = m * g;
+      const stretchMeter = force / k;
+      const stretchCm = stretchMeter * 100;
+
+      const exists = recordedPoints.some(pt => Math.abs(pt.f - force) < 0.01 && Math.abs(pt.dx - stretchCm) < 0.01);
+      if (exists) return;
+
+      const newPoint = {
+        id: recordedPoints.length + 1,
+        f: force,
+        dx: stretchCm,
+        k: k
+      };
+
+      recordedPoints.push(newPoint);
+      soundEffects.success();
+
+      updateDataTable();
+      updateGraphSVG();
+    }
+
+    // Sync Data to UI Table
+    function updateDataTable() {
+      const tbody = document.getElementById('dataTableBody');
+      const emptyRow = document.getElementById('emptyRow');
+      
+      if (recordedPoints.length > 0 && emptyRow) {
+        emptyRow.remove();
+      }
+
+      tbody.innerHTML = '';
+      if (recordedPoints.length === 0) {
+        tbody.innerHTML = `
+          <tr id="emptyRow">
+            <td colspan="4" style="color: #64748b; font-style: italic; padding: 1.5rem 0;">Belum ada data dicatat</td>
+          </tr>
+        `;
+        return;
+      }
+
+      recordedPoints.forEach((pt, index) => {
+        const row = document.createElement('tr');
+        row.style.borderBottom = '1px solid #1e293b';
+        row.innerHTML = `
+          <td style="padding: 0.375rem 0.25rem; font-weight: bold; color: #64748b;">${index + 1}</td>
+          <td style="padding: 0.375rem 0.25rem; color: #c084fc; font-family: monospace;">${pt.f.toFixed(2)}</td>
+          <td style="padding: 0.375rem 0.25rem; color: #34d399; font-family: monospace;">${pt.dx.toFixed(2)}</td>
+          <td style="padding: 0.375rem 0.25rem; color: #60a5fa; font-family: monospace; font-weight: bold;">${pt.k.toFixed(0)}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function updateGraphSVG() {
+      const graphPointsGroup = document.getElementById('graphPoints');
+      const trendline = document.getElementById('graphTrendline');
+      
+      graphPointsGroup.innerHTML = '';
+
+      if (recordedPoints.length === 0) {
+        trendline.setAttribute('d', '');
+        return;
+      }
+
+      const startX = 25;
+      const startY = 130;
+      const graphWidth = 160;
+      const graphHeight = 110;
+
+      const maxDx = 40; 
+      const maxF = 10;  
+
+      recordedPoints.forEach(pt => {
+        const ptX = startX + (pt.dx / maxDx) * graphWidth;
+        const ptY = startY - (pt.f / maxF) * graphHeight;
+
+        // Draw Dot
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", ptX);
+        circle.setAttribute("cy", ptY);
+        circle.setAttribute("r", "3");
+        circle.setAttribute("fill", "#10b981");
+        circle.setAttribute("stroke", "#ffffff");
+        circle.setAttribute("stroke-width", "0.5");
+        
+        // Label Text
+        const labelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        labelText.setAttribute("x", ptX + 4);
+        labelText.setAttribute("y", ptY - 4);
+        labelText.setAttribute("fill", "#94a3b8");
+        labelText.setAttribute("font-size", "5");
+        labelText.textContent = `(${pt.dx.toFixed(1)}, ${pt.f.toFixed(1)})`;
+
+        graphPointsGroup.appendChild(circle);
+        graphPointsGroup.appendChild(labelText);
+      });
+
+      if (recordedPoints.length > 0) {
+        const sortedPoints = [...recordedPoints].sort((a,b) => a.dx - b.dx);
+        const lastPt = sortedPoints[sortedPoints.length - 1];
+        const endX = startX + (lastPt.dx / maxDx) * graphWidth;
+        const endY = startY - (lastPt.f / maxF) * graphHeight;
+        
+        trendline.setAttribute('d', `M ${startX} ${startY} L ${endX} ${endY}`);
+      }
+    }
+
+    function clearTable() {
+      soundEffects.click();
+      recordedPoints = [];
+      updateDataTable();
+      updateGraphSVG();
+    }
+
+    function resetSimulation() {
+      soundEffects.reset();
+      document.getElementById('kSlider').value = 100;
+      document.getElementById('mSlider').value = 150;
+      setGravity(9.8);
+      updateParameters();
+    }
+
+    function resetAllData() {
+      resetSimulation();
+      clearTable();
+      resetAnswers();
+    }
+
+    // Evaluasi Verifikasi LKPD
+    function checkAnswer(questionNum, correctAnswer) {
+      const userVal = parseFloat(document.getElementById('ans' + questionNum).value);
+      const feedback = document.getElementById('feedback' + questionNum);
+
+      if (isNaN(userVal)) {
+        feedback.innerText = "Isi jawaban dahulu!";
+        feedback.style.color = "#f59e0b";
+        soundEffects.fail();
+        return;
+      }
+
+      const tolerance = questionNum === 1 ? 0.005 : 2;
+      const isCorrect = Math.abs(userVal - correctAnswer) <= tolerance;
+
+      if (isCorrect) {
+        feedback.innerHTML = `✓ Hebat! Jawaban Benar`;
+        feedback.style.color = "#34d399";
+        soundEffects.success();
+      } else {
+        feedback.innerHTML = `✗ Kurang tepat, coba lagi`;
+        feedback.style.color = "#f43f5e";
+        soundEffects.fail();
+      }
+    }
+
+    function resetAnswers() {
+      document.getElementById('ans1').value = '';
+      document.getElementById('ans2').value = '';
+      document.getElementById('feedback1').innerText = '';
+      document.getElementById('feedback2').innerText = '';
+    }
+
+    function greetDeveloper() {
+      playSynthSound(523.25, 'sine', 0.15);
+      setTimeout(() => playSynthSound(659.25, 'sine', 0.15), 80);
+      setTimeout(() => playSynthSound(783.99, 'sine', 0.15), 160);
+      setTimeout(() => playSynthSound(1046.50, 'sine', 0.3), 240);
+
+      const fb = document.getElementById('greetFeedback');
+      fb.innerText = "Terima kasih banyak sudah menyapa!";
+      fb.style.opacity = "1";
+      
+      setTimeout(() => {
+        fb.style.opacity = "0";
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
